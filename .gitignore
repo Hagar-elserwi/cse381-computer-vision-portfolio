@@ -20,9 +20,16 @@ venv/
 *.pt
 *.npz
 
+# Notebooks downloaded after a run (they contain the run outputs)
+*_after_run.ipynb
+
 # Course material and working notes (not part of the portfolio)
 *.pdf
 SAMPLES_NEEDED.md
 EXPLAIN_LIKE_IM_3.md
 cse381_portfolio_strategy_project_1_documentation.md
-cv-tier3-deep-vision-systems/
+cv-tier3-deep-vision-systems/14_arabic_ocr/
+cv-tier3-deep-vision-systems/15_deepfake_detector/
+cv-tier3-deep-vision-systems/16_vehicle_counter/
+cv-tier3-deep-vision-systems/17_crowd_density_estimator/
+cv-tier3-deep-vision-systems/18_medical_screening/
