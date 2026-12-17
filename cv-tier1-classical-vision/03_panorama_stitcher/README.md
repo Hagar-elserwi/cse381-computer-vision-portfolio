@@ -30,7 +30,7 @@ the other, then blend the overlap so no seam shows.
 | `main.py` | The program you run |
 | `requirements.txt` | The packages to install |
 | `samples/` | The demo picture shown above |
-| `dataset/photos/` | **Put your photos here** (not uploaded to GitHub) |
+| `dataset/photos/` | **Put your photos here**|
 
 ## How to run
 ```bash

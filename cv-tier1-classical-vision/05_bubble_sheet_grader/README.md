@@ -36,7 +36,7 @@ options) change.
 | `main.py` | The program that is run |
 | `template/answer_sheet.png` | The blank sheet to print |
 | `requirements.txt` | The packages to install |
-| `dataset/sheets/` | Photos of the filled sheets (not uploaded to GitHub) |
+| `dataset/sheets/` | Photos of the filled sheets |
 | `dataset/answer_key.txt` | The correct answers: one line of 20 letters, for example `ABCDABCDABCDABCDABCD` |
 
 ## How to run

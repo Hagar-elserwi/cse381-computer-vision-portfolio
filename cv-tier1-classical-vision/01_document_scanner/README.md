@@ -30,7 +30,7 @@ rectangle. That stretch is called a **homography**.
 | `evaluate.py` | Scores the corner finder (IoU) when the true corners are known |
 | `requirements.txt` | The packages to install |
 | `samples/` | The demo picture shown above |
-| `dataset/raw_docs/` | Input photos (not uploaded to GitHub) |
+| `dataset/raw_docs/` | Input photos|
 
 ## How to run
 Install once (Python 3.10 or newer):

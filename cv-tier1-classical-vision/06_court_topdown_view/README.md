@@ -29,7 +29,7 @@ into the true rectangle, and the court is seen from above.
 | `court_utils.py` | The steps as functions, with plain-language comments and the standard court sizes |
 | `main.py` | The program that is run |
 | `requirements.txt` | The packages to install |
-| `dataset/` | Input court photos (not uploaded to GitHub) |
+| `dataset/` | Input court photos |
 
 ## How to run
 ```bash

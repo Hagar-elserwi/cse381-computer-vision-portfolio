@@ -1,0 +1,6 @@
+# Exact versions tested with Python 3.14 on Windows.
+opencv-python==4.14.0.94
+numpy==2.5.5
+streamlit==1.68.0
+# Optional: only needed for reading a real RAW file (--raw). Not part of the course.
+rawpy==0.28.0

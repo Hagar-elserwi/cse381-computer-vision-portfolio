@@ -1,0 +1,21 @@
+# Data and outputs (keep only small, non-personal samples in samples/)
+**/dataset/
+**/output/
+*.mp4
+*.avi
+*.mov
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Secrets
+.env
+
+# Models and calibration
+*.pt
+*.npz

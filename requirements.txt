@@ -1,2 +1,3 @@
 # Everything in this repository (exact versions tested with Python 3.14 on Windows).
 -r cv-tier1-classical-vision/requirements.txt
+-r cv-tier2-geometry-and-isp/requirements.txt

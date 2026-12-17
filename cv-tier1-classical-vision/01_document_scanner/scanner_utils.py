@@ -91,10 +91,12 @@ def paper_contrast(gray, corners):
     return min(side_scores)
 
 
-def candidates_from_contours(edges, gray):
+def candidates_from_contours(edges, gray, tolerances=(0.02,)):
     """Method A. Collect shapes with exactly 4 corners from two places:
       (a) the edge picture, and
       (b) a black/white picture where bright paper is white (Otsu threshold).
+    `tolerances` are how loosely the outline is simplified: a bigger number
+    also turns a card with rounded corners into a 4-corner shape.
     Returns a list of possible pages. We choose the best one later."""
     blurred = cv2.GaussianBlur(gray, (5, 5), 0)
     _, bright_paper = cv2.threshold(blurred, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
@@ -104,10 +106,11 @@ def candidates_from_contours(edges, gray):
         contours, _ = cv2.findContours(picture, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
         for contour in sorted(contours, key=cv2.contourArea, reverse=True)[:30]:
             perimeter = cv2.arcLength(contour, True)
-            # approxPolyDP replaces a wiggly outline with a simple polygon
-            simple = cv2.approxPolyDP(contour, 0.02 * perimeter, True)
-            if len(simple) == 4:
-                candidates.append(simple.reshape(4, 2).astype("float32"))
+            for tolerance in tolerances:
+                # approxPolyDP replaces a wiggly outline with a simple polygon
+                simple = cv2.approxPolyDP(contour, tolerance * perimeter, True)
+                if len(simple) == 4:
+                    candidates.append(simple.reshape(4, 2).astype("float32"))
     return candidates
 
 
@@ -171,8 +174,13 @@ def is_good_page(corners, min_area, image_shape):
     return not all(on_photo_border)                      # all 4 on the border = frame
 
 
-def find_document_corners(small_bgr):
-    """Return the 4 page corners (on the small copy) or None if no page was found."""
+def find_document_corners(small_bgr, prefer_large=False):
+    """Return the 4 page corners (on the small copy) or None if no page was found.
+
+    Normally the shape that looks MOST like paper wins. With prefer_large=True,
+    the BIGGEST shape that is brighter inside than outside wins. That helps for
+    cards with big printed text or dark cards, where a smaller shape that ends
+    at a line of text can otherwise win."""
     edges = find_edges(small_bgr)
     gray = cv2.cvtColor(small_bgr, cv2.COLOR_BGR2GRAY)
     height, width = gray.shape
@@ -180,16 +188,25 @@ def find_document_corners(small_bgr):
 
     # Collect possible pages from both methods, then keep the one that looks most
     # like paper (brightest compared with what is around it).
-    candidates = (candidates_from_contours(edges, gray)
+    tolerances = (0.02, 0.05) if prefer_large else (0.02,)
+    candidates = (candidates_from_contours(edges, gray, tolerances)
                   + candidates_from_hough_lines(edges, (height, width)))
 
     best, best_contrast = None, 5        # a page must be clearly brighter than around it
+    pages = []                           # (contrast, area, corners) of every good page
     for corners in candidates:
         if not is_good_page(corners, min_area, (height, width)):
             continue
         contrast = paper_contrast(gray, corners)
+        if contrast > 0:
+            pages.append((contrast, cv2.contourArea(order_corners(corners)), corners))
         if contrast > best_contrast:
             best, best_contrast = corners, contrast
+
+    if prefer_large and pages:
+        # A dark card on a dark table has only a weak contrast, so here we only
+        # ask "brighter inside than outside" and take the biggest such shape.
+        best = max(pages, key=lambda page: page[1])[2]
     return None if best is None else order_corners(best)
 
 
