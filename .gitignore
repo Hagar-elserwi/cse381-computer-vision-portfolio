@@ -1,0 +1,29 @@
+# Data and outputs (keep only small, non-personal samples in samples/)
+**/dataset/
+**/output/
+*.mp4
+*.avi
+*.mov
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Secrets
+.env
+
+# Models and calibration
+*.pt
+*.npz
+
+# Course material and working notes (not part of the portfolio)
+*.pdf
+SAMPLES_NEEDED.md
+EXPLAIN_LIKE_IM_3.md
+cse381_portfolio_strategy_project_1_documentation.md
+cv-tier2-geometry-and-isp/
+cv-tier3-deep-vision-systems/
